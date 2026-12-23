@@ -8,15 +8,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>HM Consulting</title>
     <link href="./images/logo.svg" rel="icon" type="image/svg+xml" />
-    <link href="./style.css?v=4.1" rel="stylesheet" />
-    <script defer="" src="app.js?v=4.1"></script>
+    <link href="./style.css?v=4.4" rel="stylesheet" />
+    <script defer="" src="app.js?v=4.5"></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main" data-i18n="skip_main">Անցնել հիմնական բովանդակությանը</a>
     <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
     <header id="header">
         <div id="logo">
-            <a href="./index.html">
+            <a href="#main" aria-label="HM Consulting">
                 <svg fill="none" height="75" viewbox="0 0 1170 184" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M183.246 155.343H180V52H183.246V155.343ZM188.26 155.343H185.014V52H188.26V155.343ZM193.26 155.343H190.014V52H193.26V155.343ZM198.26 155.343H195.014V52H198.26V155.343ZM243.798 97.4618V52.0008H247.044V155.358H243.798V120.385H203.271V155.345H200.026V52.0019H203.271V97.4629L243.798 97.4618ZM243.798 100.659H203.271V102.401H243.798V100.659ZM203.273 107.324H243.799V105.583H203.273V107.324ZM243.798 110.522H203.271V112.263H243.798V110.522ZM203.273 117.187H243.799V115.446H203.273V117.187ZM252.044 155.343H248.798V52H252.044V155.343ZM257.059 155.343H253.813V52H257.059V155.343ZM262.059 155.343H258.813V52H262.059V155.343ZM267.073 155.343H263.827V52H267.073V155.343ZM335.275 52.0008H338.576L319.819 155.343H316.518L335.275 52.0008ZM330.481 52.0008H333.768L314.998 155.343H311.711L330.481 52.0008ZM325.662 52.0008H328.963L310.206 155.343H306.905L325.662 52.0008ZM320.868 52.0008H324.155L305.398 155.343H302.097L320.868 52.0008ZM410.235 52.0008L410.235 52.0282H413.729L432.486 155.371H429.185L417.5 91.0423L389.696 155.371H386.173L416.464 85.3015L415.981 82.6624L384.544 155.371H381.022L414.931 76.9215L414.448 74.2825L379.392 155.371H375.87L413.397 68.5453L412.927 65.92L374.251 155.374H370.729L411.875 60.168L411.392 57.5289L369.097 155.364H362.84L336.072 92.3548L324.635 155.364H321.334L340.091 52.021H343.392L343.379 52.089L376.225 130.686L410.235 52.0008ZM365.952 154.432L366.656 152.786L337.595 83.8732L337.111 86.5394L365.952 154.432ZM368.436 148.678L369.251 146.801L339.126 75.3856L338.642 78.0517L368.436 148.678ZM371.034 142.678L371.849 140.801L340.674 66.8948L340.19 69.561L371.034 142.678ZM373.631 136.679L374.432 134.816L342.305 57.9333L341.739 61.0755L373.631 136.679ZM415.179 52.0008H418.48L437.237 155.343H433.949L415.179 52.0008ZM419.987 52.0008H423.288L442.045 155.343H438.744L419.987 52.0008ZM424.791 52.0008H428.079L446.849 155.343H443.548L424.791 52.0008ZM432.884 52.0008L451.654 155.343H448.353L429.596 52.0008H432.884Z"
@@ -43,14 +44,14 @@
             </a>
         </div>
         <ul>
-            <li><a data-i18n="text_1" href="#main"></a></li>
-            <li><a data-i18n="text_2" href="#aboutUs"></a></li>
-            <li><a data-i18n="text_3" href="#services"></a></li>
-            <li><a data-i18n="calc_badge" href="#calculatorSection"></a></li>
-            <li><a data-i18n="nav_reviews" href="#reviews"></a></li>
-            <li><a data-i18n="text_5" href="#contactUs"></a></li>
+            <li><a data-i18n="text_1" href="#main">Գլխավոր</a></li>
+            <li><a data-i18n="text_2" href="#aboutUs">Մեր մասին</a></li>
+            <li><a data-i18n="text_3" href="#services">Ծառայություններ</a></li>
+            <li><a data-i18n="calc_badge" href="#calculatorSection">Ինտերակտիվ Հաշվիչ</a></li>
+            <li><a data-i18n="nav_reviews" href="#reviews">Կարծիքներ</a></li>
+            <li><a data-i18n="text_5" href="#contactUs">Կապ</a></li>
         </ul>
-        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-controls="mobileNavDrawer" aria-haspopup="dialog" aria-label="Toggle navigation" aria-expanded="false">
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
             <span class="hamburger-line"></span>
@@ -67,128 +68,106 @@
                     </path>
                 </svg>
             </button>
-            <select name="languages" id="languages" onchange="changeLanguage(this.value)">
+            <select name="languages" id="languages" aria-label="Language" onchange="changeLanguage(this.value)">
                 <option value="hy" selected>Arm</option>
                 <option value="en">Eng</option>
             </select>
-            <button type="button" id="headerCtaBtn" class="header-consult-btn" data-i18n="header_consult"></button>
+            <button type="button" id="headerCtaBtn" class="header-consult-btn" data-i18n="header_consult">Ամրագրել Խորհրդատվություն</button>
         </div>
     </header>
 
     <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
-    <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation">
+    <dialog class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation">
+        <button type="button" class="drawer-close" aria-label="Close navigation">&times;</button>
         <ul>
-            <li><a data-i18n="text_1" href="#main" class="mobile-nav-link"></a></li>
-            <li><a data-i18n="text_2" href="#aboutUs" class="mobile-nav-link"></a></li>
-            <li><a data-i18n="text_3" href="#services" class="mobile-nav-link"></a></li>
-            <li><a data-i18n="calc_badge" href="#calculatorSection" class="mobile-nav-link"></a></li>
-            <li><a data-i18n="nav_reviews" href="#reviews" class="mobile-nav-link"></a></li>
-            <li><a data-i18n="text_5" href="#contactUs" class="mobile-nav-link"></a></li>
+            <li><a data-i18n="text_1" href="#main" class="mobile-nav-link">Գլխավոր</a></li>
+            <li><a data-i18n="text_2" href="#aboutUs" class="mobile-nav-link">Մեր մասին</a></li>
+            <li><a data-i18n="text_3" href="#services" class="mobile-nav-link">Ծառայություններ</a></li>
+            <li><a data-i18n="calc_badge" href="#calculatorSection" class="mobile-nav-link">Ինտերակտիվ Հաշվիչ</a></li>
+            <li><a data-i18n="nav_reviews" href="#reviews" class="mobile-nav-link">Կարծիքներ</a></li>
+            <li><a data-i18n="text_5" href="#contactUs" class="mobile-nav-link">Կապ</a></li>
         </ul>
         <div class="mobile-nav-divider"></div>
-        <button type="button" class="mobile-nav-cta" id="mobileNavCtaBtn" data-i18n="header_consult"></button>
-    </nav>
+        <button type="button" class="mobile-nav-cta" id="mobileNavCtaBtn" data-i18n="header_consult">Ամրագրել Խորհրդատվություն</button>
+    </dialog>
 
 
-    <!-- Armenian Tax Pulse Live Status Banner (Feature 5) -->
-    <div id="taxPulseBanner" class="tax-pulse-bar">
-        <div class="tax-pulse-inner">
-            <div class="pulse-beacon">
-                <span class="beacon-glow"></span>
-                <i class="bi bi-calendar2-week-fill text-orange"></i>
-                <strong data-i18n="tax_pulse_title">ՊԵԿ Հարկային Օրացույց</strong>
-            </div>
-            <div class="pulse-info">
-                <span data-i18n="tax_pulse_desc">Հաջորդ հաշվետվության վերջնաժամկետին մնացել է՝</span>
-                <div class="countdown-group">
-                    <span class="digit-box"><strong id="taxDays">--</strong><small data-i18n="unit_days">օր</small></span>
-                    <span class="sep">:</span>
-                    <span class="digit-box"><strong id="taxHours">--</strong><small data-i18n="unit_hours">ժ</small></span>
-                    <span class="sep">:</span>
-                    <span class="digit-box"><strong id="taxMins">--</strong><small data-i18n="unit_mins">ր</small></span>
-                </div>
-            </div>
-            <button type="button" id="taxPulseBtn" class="pulse-cta-pill">
-                <span data-i18n="tax_pulse_btn">Պաշտպանվել Տուգանքից</span>
-                <i class="bi bi-shield-check"></i>
-            </button>
-        </div>
-    </div>
-
-    <section id="main">
+    <section id="main" tabindex="-1">
         <div id="mText">
             <div class="hero-trust-badge">
                 <i class="bi bi-shield-fill-check"></i>
-                <span data-i18n="hero_badge"></span>
+                <span data-i18n="hero_badge">ՀՀ Լիցենզավորված Հաշվապահական Թիմ</span>
             </div>
-            <h1 data-i18n="text_6"></h1>
-            <p data-i18n="text_7"></p>
+            <h1><span data-i18n="headline">Հաշվապահություն՝</span> <span data-i18n="emphasis">առանց բարդությունների։</span></h1>
+            <p data-i18n="text_7">Հաշվապահություն, հարկային հաշվետվություններ և ֆինանսական խորհրդատվություն Հայաստանում գործող ընկերությունների և անհատ ձեռնարկատերերի համար։</p>
             <div class="hero-highlights">
-                <div class="hl-item"><i class="bi bi-check-circle-fill"></i> <span data-i18n="hero_hl1"></span></div>
-                <div class="hl-item"><i class="bi bi-check-circle-fill"></i> <span data-i18n="hero_hl2"></span></div>
-                <div class="hl-item"><i class="bi bi-check-circle-fill"></i> <span data-i18n="hero_hl3"></span></div>
+                <div class="hl-item"><i class="bi bi-check-circle-fill"></i> <span data-i18n="hero_hl1">Հարկային հաշվետվություններ</span></div>
+                <div class="hl-item"><i class="bi bi-check-circle-fill"></i> <span data-i18n="hero_hl2">1C &amp; ArmSoft Համակարգ</span></div>
+                <div class="hl-item"><i class="bi bi-check-circle-fill"></i> <span data-i18n="hero_hl3">Անհատական խորհրդատվություն</span></div>
             </div>
             <div id="mBtns">
                 <button id="start" class="btn-hero-primary">
-                    <span data-i18n="text_8"></span>
+                    <span data-i18n="intro_consult">Խորհրդատվություն</span>
                     <i class="bi bi-arrow-right"></i>
                 </button>
                 <button id="task" class="btn-hero-secondary">
-                    <span data-i18n="text_9"></span>
+                    <span data-i18n="text_9">Մեր Ծառայությունները</span>
                     <i class="bi bi-compass"></i>
                 </button>
             </div>
         </div>
 
         <div id="mVisual" class="hero-visual">
-            <div class="hero-glass-card">
-                <div class="card-top-bar">
-                    <div class="brand-tag">
-                        <span class="live-dot"></span>
-                        <span data-i18n="card_live_status"></span>
+            <div class="overview">
+                <div class="overview-row"><span data-i18n="overview">Շրջանառության հաշվարկ</span><b>AMD</b></div>
+                <label for="annual" data-i18n="calc_rev_label">Տարեկան Շրջանառություն</label>
+                <div class="money"><span>֏</span><input id="annual" inputmode="numeric" value="25,000,000" aria-describedby="annualHint annualError"></div>
+                <small id="annualHint">3,000,000 – 250,000,000 AMD</small>
+                <p class="amount-error" id="annualError" role="alert"></p>
+                <div class="projection">
+                    <div class="overview-row"><span data-i18n="cumulative">Մինչև եռամսյակի ավարտը</span><output id="quarterTotal"></output></div>
+                    <div class="quarters" role="group" aria-label="Quarter">
+                        <button type="button" aria-pressed="false">Q1</button>
+                        <button type="button" aria-pressed="false">Q2</button>
+                        <button type="button" aria-pressed="false">Q3</button>
+                        <button type="button" aria-pressed="true">Q4</button>
                     </div>
-                    <span class="shield-tag"><i class="bi bi-shield-check"></i> 2025 Audit Shield</span>
+                    <small data-i18n="assumption">Հավասար ամսական շրջանառության դեպքում</small>
                 </div>
-                <div class="card-hero-metric">
-                    <span class="metric-label" data-i18n="card_stat1_title"></span>
-                    <h2 class="metric-value">֏ 0 <span class="metric-pill" data-i18n="card_stat1_val"></span></h2>
+                <div class="overview-row breakdown">
+                    <div><span data-i18n="monthly">Միջինը՝ ամսական</span><strong id="monthly"></strong></div>
+                    <div><span data-i18n="quarter">Միջինը՝ եռամսյակային</span><strong id="quarter"></strong></div>
                 </div>
-                <div class="card-metrics-grid">
-                    <div class="metric-mini">
-                        <span class="mini-label" data-i18n="card_stat2_title"></span>
-                        <strong class="mini-val" data-i18n="card_stat2_val">100%</strong>
-                        <div class="mini-bar"><div class="mini-bar-fill" style="width: 100%;"></div></div>
-                    </div>
-                    <div class="metric-mini">
-                        <span class="mini-label" data-i18n="card_stat3_title"></span>
-                        <strong class="mini-val" data-i18n="card_stat3_val">֏ 45M+</strong>
-                        <div class="mini-bar"><div class="mini-bar-fill" style="width: 88%;"></div></div>
-                    </div>
-                </div>
-                <div class="card-footer-pill">
-                    <i class="bi bi-check2-circle"></i>
-                    <span>Պետական Եկամուտների Կոմիտեի (ՊԵԿ) լիարժեք համապատասխանություն</span>
-                </div>
-            </div>
-            <div class="hero-floating-pill pill-top">
-                <i class="bi bi-patch-check-fill"></i>
-                <span data-i18n="card_badge1"></span>
-            </div>
-            <div class="hero-floating-pill pill-bottom">
-                <i class="bi bi-file-earmark-lock2-fill"></i>
-                <span data-i18n="card_badge2"></span>
+                <a href="#calculatorSection"><span data-i18n="estimate">Տեսնել հաշվարկը</span> ↓</a>
             </div>
         </div>
     </section>
+    <!-- Tax consultation prompt -->
+    <div id="taxPulseBanner" class="tax-pulse-bar">
+        <div class="tax-pulse-inner">
+            <div class="pulse-beacon">
+                <span class="beacon-glow"></span>
+                <i class="bi bi-calendar2-week-fill text-orange"></i>
+                <strong data-i18n="tax_pulse_title">Հարկային հաշվետվություններ</strong>
+            </div>
+            <div class="pulse-info">
+                <span data-i18n="tax_pulse_desc">Ե՞րբ պետք է ներկայացնեք ձեր հաշվետվությունը։</span>
+            </div>
+            <button type="button" id="taxPulseBtn" class="pulse-cta-pill">
+                <span data-i18n="tax_pulse_btn">Հարցնել մասնագետին</span>
+                <i class="bi bi-shield-check"></i>
+            </button>
+        </div>
+    </div>
+
     <section id="aboutUs">
         <div id="abD">
-            <h1 class="hh hidden" data-i18n="text_10"></h1>
-            <p class="pp hidden" data-i18n="text_11"></p>
+            <h1 class="hh hidden" data-i18n="text_10">Մեր Մասին</h1>
+            <p class="pp hidden" data-i18n="text_11">Մասնագիտական հարկային և հաշվապահական փորձառություն, որին կարող եք վստահել</p>
 
             <div class="about-hero-grid">
                 <!-- Parallax Image Card 1 -->
-                <div class="scroll-pic-card card-tilt hidden-left" data-tilt>
+                <div class="scroll-pic-card hidden-left">
                     <div class="scroll-pic-viewport">
                         <img src="./images/calculator-385506_1280.jpg" alt="Accounting precision" class="scroll-pic-img" data-parallax-speed="0.1" />
                         <div class="pic-shine"></div>
@@ -196,11 +175,11 @@
                     <div class="pic-floating-badge badge-top-right">
                         <span class="live-pulse-dot"></span>
                         <i class="bi bi-shield-check"></i>
-                        <span>0% Տուգանքի Երաշխիք</span>
+                        <span data-i18n="photo_tax">Հարկային հաշվետվություններ</span>
                     </div>
                     <div class="pic-floating-badge badge-bottom-left">
                         <i class="bi bi-cpu-fill"></i>
-                        <span>ArmSoft &amp; 1C Ավտոմատացում</span>
+                        <span data-i18n="photo_auto">ArmSoft և 1C ավտոմատացում</span>
                     </div>
                 </div>
 
@@ -210,22 +189,22 @@
                         <i class="bi bi-star-fill"></i>
                         <span>HM Consulting Standard</span>
                     </div>
-                    <h2 data-i18n="text_12"></h2>
-                    <p data-i18n="text_13"></p>
+                    <h2 data-i18n="text_12">Ձեր Ֆինանսական Հաջողությունը Մեր Առաջնահերթությունն Է</h2>
+                    <p data-i18n="text_13">Մենք օգնում ենք կազմակերպել հաշվապահությունը՝ առաջին փաստաթղթից մինչև տարեկան հաշվետվություն։ Սկսում ենք ձեր բիզնեսի առանձնահատկություններից, պարզաբանում հարկային հարցերը և միասին պլանավորում հաջորդ քայլերը։</p>
                     <div class="story-stats-strip">
                         <div class="story-stat">
                             <strong>10+</strong>
-                            <span data-i18n="stat_exp_title"></span>
+                            <span data-i18n="stat_exp_title">Տարիների Փորձ</span>
                         </div>
                         <div class="story-stat-divider"></div>
                         <div class="story-stat">
                             <strong>250+</strong>
-                            <span data-i18n="stat_clients_title"></span>
+                            <span data-i18n="stat_clients_title">Գործընկեր Ընկերություններ</span>
                         </div>
                         <div class="story-stat-divider"></div>
                         <div class="story-stat">
                             <strong>100%</strong>
-                            <span data-i18n="stat_audit_title"></span>
+                            <span data-i18n="stat_audit_title">Աուդիտի Համապատասխանություն</span>
                         </div>
                     </div>
                 </div>
@@ -239,8 +218,8 @@
                             <i class="bi bi-person-check-fill"></i>
                         </div>
                         <div class="bento-text">
-                            <h3 data-i18n="text_14"></h3>
-                            <p data-i18n="text_15"></p>
+                            <h3 data-i18n="text_14">Փորձառու Մասնագետներ</h3>
+                            <p data-i18n="text_15">Հարուստ գործնական փորձ հարկային օրենսդրության և ֆինանսների ոլորտում</p>
                         </div>
                     </div>
                     <div class="bento-card hidden stagger-2">
@@ -248,8 +227,8 @@
                             <i class="bi bi-file-earmark-lock2-fill"></i>
                         </div>
                         <div class="bento-text">
-                            <h3 data-i18n="text_16"></h3>
-                            <p data-i18n="text_17"></p>
+                            <h3 data-i18n="text_16">100% Գաղտնի</h3>
+                            <p data-i18n="text_17">Ձեր ֆինանսական տեղեկատվությունը մնում է անվտանգ</p>
                         </div>
                     </div>
                     <div class="bento-card hidden stagger-3">
@@ -257,8 +236,8 @@
                             <i class="bi bi-graph-up-arrow"></i>
                         </div>
                         <div class="bento-text">
-                            <h3 data-i18n="text_19"></h3>
-                            <p data-i18n="text_20"></p>
+                            <h3 data-i18n="text_19">Պլանավորում</h3>
+                            <p data-i18n="text_20">Ձեր կարիքներին հարմարեցված ռազմավարություններ</p>
                         </div>
                     </div>
                     <div class="bento-card hidden stagger-4">
@@ -266,25 +245,25 @@
                             <i class="bi bi-headset"></i>
                         </div>
                         <div class="bento-text">
-                            <h3 data-i18n="text_21"></h3>
-                            <p data-i18n="text_22"></p>
+                            <h3 data-i18n="text_21">Աջակցություն</h3>
+                            <p data-i18n="text_22">Միշտ պատրաստ ենք օգնել Ձեզ</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Parallax Image Card 2 -->
-                <div class="scroll-pic-card card-tilt hidden-right" data-tilt>
+                <div class="scroll-pic-card hidden-right">
                     <div class="scroll-pic-viewport">
                         <img src="./images/pexels-goumbik-590022.jpg" alt="Financial Analytics" class="scroll-pic-img" data-parallax-speed="0.15" />
                         <div class="pic-shine"></div>
                     </div>
                     <div class="pic-floating-badge badge-top-left">
                         <i class="bi bi-patch-check-fill text-blue"></i>
-                        <span>100% Գաղտնիություն &amp; NDA</span>
+                        <span data-i18n="photo_privacy">Տվյալների գաղտնիություն</span>
                     </div>
                     <div class="pic-floating-badge badge-bottom-right">
                         <i class="bi bi-currency-exchange text-orange"></i>
-                        <span>֏ 45,000,000+ Օպտիմալացում</span>
+                        <span data-i18n="photo_plan">Ֆինանսական պլանավորում</span>
                     </div>
                 </div>
             </div>
@@ -292,23 +271,23 @@
             <!-- Apple-Style Dynamic Showcase Cards (Scroll Pics Showcase) -->
             <div class="scroll-showcase-section">
                 <div class="showcase-header hidden">
-                    <span class="section-tag"><i class="bi bi-layers-fill"></i> <span data-i18n="showcase_badge"></span></span>
-                    <h2 class="hh" data-i18n="showcase_title"></h2>
-                    <p class="pp" data-i18n="showcase_subtitle"></p>
+                    <span class="section-tag"><i class="bi bi-layers-fill"></i> <span data-i18n="showcase_badge">Ճշգրտություն &amp; Տեխնոլոգիա</span></span>
+                    <h2 class="hh" data-i18n="showcase_title">Ֆինանսական Պրոցեսներ՝ Կատարյալ Կարգավորված</h2>
+                    <p class="pp" data-i18n="showcase_subtitle">Ժամանակակից ծրագրային ապահովում և բարձրակարգ մասնագիտական վերահսկողություն յուրաքանչյուր թվի մեջ</p>
                 </div>
-                
+
                 <div class="showcase-cards-row">
                     <!-- Showcase Item 1 -->
                     <div class="showcase-card card-tilt hidden stagger-1" data-tilt>
                         <div class="showcase-media">
                             <img src="./images/calculator-385506_1280.jpg" alt="1C Software" class="showcase-img" />
                             <div class="showcase-overlay">
-                                <span class="showcase-tag" data-i18n="showcase_card1_tag"></span>
+                                <span class="showcase-tag" data-i18n="showcase_card1_tag">Հաշվապահական Ավտոմատացում</span>
                             </div>
                         </div>
                         <div class="showcase-info">
-                            <h3 data-i18n="showcase_card1_title"></h3>
-                            <p data-i18n="showcase_card1_desc"></p>
+                            <h3 data-i18n="showcase_card1_title">1C և ArmSoft Ամպային Համակարգ</h3>
+                            <p data-i18n="showcase_card1_desc">Տվյալների ավտոմատ սինխրոնացում, էլեկտրոնային հաշիվների անխափան դուրսգրում և 24/7 մուտք հաշվետվություններին:</p>
                         </div>
                     </div>
 
@@ -317,12 +296,12 @@
                         <div class="showcase-media">
                             <img src="./images/finance-7529921_1280.jpg" alt="Tax Strategy" class="showcase-img" />
                             <div class="showcase-overlay">
-                                <span class="showcase-tag" data-i18n="showcase_card2_tag"></span>
+                                <span class="showcase-tag" data-i18n="showcase_card2_tag">Հարկային Ռազմավարություն</span>
                             </div>
                         </div>
                         <div class="showcase-info">
-                            <h3 data-i18n="showcase_card2_title"></h3>
-                            <p data-i18n="showcase_card2_desc"></p>
+                            <h3 data-i18n="showcase_card2_title">Օրինական Հարկային Օպտիմալացում</h3>
+                            <p data-i18n="showcase_card2_desc">ՀՀ հարկային օրենսգրքի բոլոր արտոնությունների կիրառում՝ պաշտպանելով Ձեր շահույթը և վերացնելով ռիսկերը:</p>
                         </div>
                     </div>
 
@@ -331,12 +310,12 @@
                         <div class="showcase-media">
                             <img src="./images/pexels-goumbik-590022.jpg" alt="Audit Ready" class="showcase-img" />
                             <div class="showcase-overlay">
-                                <span class="showcase-tag" data-i18n="showcase_card3_tag"></span>
+                                <span class="showcase-tag" data-i18n="showcase_card3_tag">Անխափան Աուդիտ</span>
                             </div>
                         </div>
                         <div class="showcase-info">
-                            <h3 data-i18n="showcase_card3_title"></h3>
-                            <p data-i18n="showcase_card3_desc"></p>
+                            <h3 data-i18n="showcase_card3_title">100% ՊԵԿ Ստուգումների Երաշխիք</h3>
+                            <p data-i18n="showcase_card3_desc">Մեր փաստաթղթաշրջանառությունը կազմված է այնպես, որ ՊԵԿ ցանկացած ստուգում անցնում է հարթ և առանց որևէ տուգանքի:</p>
                         </div>
                     </div>
                 </div>
@@ -351,51 +330,54 @@
                     <div class="num-metric">
                         <h2 class="counter" data-target="10" data-suffix="+">0</h2>
                     </div>
-                    <h3 data-i18n="stat_exp_title"></h3>
-                    <p data-i18n="stat_exp_sub"></p>
+                    <h3 data-i18n="stat_exp_title">Տարիների Փորձ</h3>
+                    <p data-i18n="stat_exp_sub">Ֆինանսական և հարկային շուկայում</p>
                 </div>
                 <div class="num-card hidden stagger-2">
                     <div class="num-icon"><i class="bi bi-buildings-fill"></i></div>
                     <div class="num-metric">
                         <h2 class="counter" data-target="250" data-suffix="+">0</h2>
                     </div>
-                    <h3 data-i18n="stat_clients_title"></h3>
-                    <p data-i18n="stat_clients_sub"></p>
+                    <h3 data-i18n="stat_clients_title">Գործընկեր Ընկերություններ</h3>
+                    <p data-i18n="stat_clients_sub">ՓՄՁ-ներ և խոշոր բիզնեսներ</p>
                 </div>
                 <div class="num-card hidden stagger-3">
                     <div class="num-icon"><i class="bi bi-shield-fill-check"></i></div>
                     <div class="num-metric">
                         <h2 class="counter" data-target="100" data-suffix="%">0</h2>
                     </div>
-                    <h3 data-i18n="stat_audit_title"></h3>
-                    <p data-i18n="stat_audit_sub"></p>
+                    <h3 data-i18n="stat_audit_title">Աուդիտի Համապատասխանություն</h3>
+                    <p data-i18n="stat_audit_sub">0% Տուգանքի երաշխիք</p>
                 </div>
                 <div class="num-card hidden stagger-4">
                     <div class="num-icon"><i class="bi bi-graph-up-arrow"></i></div>
                     <div class="num-metric">
                         <h2 class="counter" data-target="500" data-prefix="֏ " data-suffix="M+">0</h2>
                     </div>
-                    <h3 data-i18n="stat_capital_title"></h3>
-                    <p data-i18n="stat_capital_sub"></p>
+                    <h3 data-i18n="stat_capital_title">Օպտիմալացված Հարկեր</h3>
+                    <p data-i18n="stat_capital_sub">Խնայված մեր հաճախորդների համար</p>
                 </div>
             </div>
 
             <div class="industries-bar">
-                <h4 class="industries-title" data-i18n="industries_title"></h4>
+                <h4 class="industries-title" data-i18n="industries_title">Մեր Մասնագիտացումն Ըստ Ոլորտների</h4>
                 <div class="industries-pills">
-                    <div class="ind-pill"><i class="bi bi-laptop"></i> <span data-i18n="ind_it"></span></div>
-                    <div class="ind-pill"><i class="bi bi-shop"></i> <span data-i18n="ind_trade"></span></div>
-                    <div class="ind-pill"><i class="bi bi-building"></i> <span data-i18n="ind_const"></span></div>
-                    <div class="ind-pill"><i class="bi bi-cup-hot"></i> <span data-i18n="ind_horeca"></span></div>
-                    <div class="ind-pill"><i class="bi bi-gear-wide-connected"></i> <span data-i18n="ind_prod"></span></div>
-                    <div class="ind-pill"><i class="bi bi-heart-pulse"></i> <span data-i18n="ind_med"></span></div>
+                    <div class="ind-pill"><i class="bi bi-laptop"></i> <span data-i18n="ind_it">ՏՏ և Ստարտափներ</span></div>
+                    <div class="ind-pill"><i class="bi bi-shop"></i> <span data-i18n="ind_trade">Մանրածախ &amp; Մեծածախ Առևտուր</span></div>
+                    <div class="ind-pill"><i class="bi bi-building"></i> <span data-i18n="ind_const">Շինարարություն &amp; Անշարժ Գույք</span></div>
+                    <div class="ind-pill"><i class="bi bi-cup-hot"></i> <span data-i18n="ind_horeca">HoReCa &amp; Հանրային Սնունդ</span></div>
+                    <div class="ind-pill"><i class="bi bi-gear-wide-connected"></i> <span data-i18n="ind_prod">Արտադրություն &amp; Արտահանում</span></div>
+                    <div class="ind-pill"><i class="bi bi-heart-pulse"></i> <span data-i18n="ind_med">Առողջապահություն &amp; Ֆարմացիա</span></div>
                 </div>
             </div>
         </div>
     </section>
     <section id="services">
         <div id="serv">
-            <h2 class="hh hidden" data-i18n="text_27"></h2>
+            <div class="service-intro">
+                <h2 class="hh" data-i18n="text_27">Մեր Ծառայությունները</h2>
+                <p data-i18n="service_intro">Ընտրեք ձեր հարցին համապատասխան ծառայությունը։</p>
+            </div>
                     <div id="ser">
             <div class="service" id="tax">
                 <div class="service-icon-box">
@@ -406,13 +388,14 @@
                     </svg>
                 </div>
                 <div class="service-content">
-                    <h2 data-i18n="text_29"></h2>
-                    <p data-i18n="text_30"></p>
+                    <p class="service-question" data-i18n="ask_tax">Ի՞նչ և ե՞րբ ներկայացնել։</p>
+                    <h2 data-i18n="text_29">Հարկային Հաշվետվությունների Պատրաստում</h2>
+                    <p data-i18n="text_30">Մենք առաջարկում ենք մասնագիտական հարկային հաշվետվությունների պատրաստման ծառայություններ անհատների և ձեռնարկությունների համար, ապահովելով ճշգրիտ լրացում և առավելագույն հետվերադարձ։</p>
                 </div>
-                <div class="service-action">
-                    <span data-i18n="service_learn"></span>
+                <button type="button" class="service-action">
+                    <span data-i18n="service_learn">Ստանալ Խորհրդատվություն</span>
                     <i class="bi bi-arrow-right"></i>
-                </div>
+                </button>
             </div>
             <div class="service" id="fin">
                 <div class="service-icon-box">
@@ -423,13 +406,14 @@
                     </svg>
                 </div>
                 <div class="service-content">
-                    <h2 data-i18n="text_31"></h2>
-                    <p data-i18n="text_32"></p>
+                    <p class="service-question" data-i18n="ask_fin">Ինչպե՞ս պլանավորել ծախսերը։</p>
+                    <h2 data-i18n="text_31">Ֆինանսական Պլանավորում</h2>
+                    <p data-i18n="text_32">Մեր փորձառու խորհրդատուները ստեղծում են անհատականացված ֆինանսական պլաններ՝ օգնելով Ձեզ հասնել կարճաժամկետ և երկարաժամկետ նպատակներին։</p>
                 </div>
-                <div class="service-action">
-                    <span data-i18n="service_learn"></span>
+                <button type="button" class="service-action">
+                    <span data-i18n="service_learn">Ստանալ Խորհրդատվություն</span>
                     <i class="bi bi-arrow-right"></i>
-                </div>
+                </button>
             </div>
             <div class="service" id="buss">
                 <div class="service-icon-box">
@@ -440,13 +424,14 @@
                     </svg>
                 </div>
                 <div class="service-content">
-                    <h2 data-i18n="text_33"></h2>
-                    <p data-i18n="text_34"></p>
+                    <p class="service-question" data-i18n="ask_buss">Ո՞վ կվարի հաշվապահությունը։</p>
+                    <h2 data-i18n="text_33">Բիզնեսի Հաշվապահություն</h2>
+                    <p data-i18n="text_34">Համապարփակ հաշվապահական ծառայություններ՝ Ձեր բիզնեսի ֆինանսները կազմակերպված և կանոնակարգերին համապատասխան պահելու համար։</p>
                 </div>
-                <div class="service-action">
-                    <span data-i18n="service_learn"></span>
+                <button type="button" class="service-action">
+                    <span data-i18n="service_learn">Ստանալ Խորհրդատվություն</span>
                     <i class="bi bi-arrow-right"></i>
-                </div>
+                </button>
             </div>
             <div class="service" id="tAdv">
                 <div class="service-icon-box">
@@ -457,13 +442,14 @@
                     </svg>
                 </div>
                 <div class="service-content">
-                    <h2 data-i18n="text_35"></h2>
-                    <p data-i18n="text_36"></p>
+                    <p class="service-question" data-i18n="ask_tAdv">Ինչպե՞ս ընտրել հարկման ռեժիմը։</p>
+                    <h2 data-i18n="text_35">Հարկային Խորհրդատվություն</h2>
+                    <p data-i18n="text_36">Ստացեք մասնագիտական խորհրդատվություն հարկային ռազմավարությունների վերաբերյալ՝ նվազեցնելու պարտավորությունները և օպտիմալացնելու Ձեր ֆինանսական վիճակը։</p>
                 </div>
-                <div class="service-action">
-                    <span data-i18n="service_learn"></span>
+                <button type="button" class="service-action">
+                    <span data-i18n="service_learn">Ստանալ Խորհրդատվություն</span>
                     <i class="bi bi-arrow-right"></i>
-                </div>
+                </button>
             </div>
             <div class="service" id="aud">
                 <div class="service-icon-box">
@@ -474,13 +460,14 @@
                     </svg>
                 </div>
                 <div class="service-content">
-                    <h2 data-i18n="text_37"></h2>
-                    <p data-i18n="text_38"></p>
+                    <p class="service-question" data-i18n="ask_aud">Պատրա՞ստ եք ստուգմանը։</p>
+                    <h2 data-i18n="text_37">Աուդիտի Աջակցություն</h2>
+                    <p data-i18n="text_38">Մասնագիտական ներկայացուցչություն և աջակցություն աուդիտի ընթացքում՝ ապահովելով հարթ գործընթաց և բարենպաստ արդյունքներ։</p>
                 </div>
-                <div class="service-action">
-                    <span data-i18n="service_learn"></span>
+                <button type="button" class="service-action">
+                    <span data-i18n="service_learn">Ստանալ Խորհրդատվություն</span>
                     <i class="bi bi-arrow-right"></i>
-                </div>
+                </button>
             </div>
             <div class="service" id="hr">
                 <div class="service-icon-box">
@@ -489,13 +476,14 @@
                     </svg>
                 </div>
                 <div class="service-content">
-                    <h2 data-i18n="text_hr_title">Աշխատավարձ & Կադրեր</h2>
-                    <p data-i18n="text_hr_desc">Աշխատավարձերի հաշվարկ, աշխատանքային պայմանագրերի կազմում և հարկային հաշվետվողականություն ՊԵԿ-ին:</p>
+                    <p class="service-question" data-i18n="ask_hr">Ինչպե՞ս հաշվարկել աշխատավարձը։</p>
+                    <h2 data-i18n="text_hr_title">Աշխատավարձ &amp; Կադրային Հաշվառում</h2>
+                    <p data-i18n="text_hr_desc">Աշխատավարձերի ամսական հաշվարկ, աշխատանքային պայմանագրերի ձևակերպում և եկամտային հարկի հաշվետվողականություն:</p>
                 </div>
-                <div class="service-action">
-                    <span data-i18n="service_learn"></span>
+                <button type="button" class="service-action">
+                    <span data-i18n="service_learn">Ստանալ Խորհրդատվություն</span>
                     <i class="bi bi-arrow-right"></i>
-                </div>
+                </button>
             </div>
         </div>
         </div>
@@ -505,41 +493,40 @@
     <section id="calculatorSection" class="calc-section">
         <div class="calc-container">
             <div class="calc-header">
-                <div class="section-tag"><i class="bi bi-calculator-fill"></i> <span data-i18n="calc_badge"></span></div>
-                <h2 class="hh" data-i18n="calc_title"></h2>
-                <p class="pp" data-i18n="calc_subtitle"></p>
+                <div class="section-tag"><i class="bi bi-calculator-fill"></i> <span data-i18n="calc_badge">Ինտերակտիվ Հաշվիչ</span></div>
+                <h2 class="hh" data-i18n="calc_title">Հաշվարկի օրինակ</h2>
+                <p class="pp" data-i18n="calc_subtitle">Ընտրեք ոլորտը և մուտքագրեք տարեկան շրջանառությունը։ Հաշվարկը մոտավոր է և չի երաշխավորում խնայողություն։</p>
             </div>
-            
-            <div class="calc-glass-box card-tilt" data-tilt>
+
+            <div class="calc-glass-box">
                 <div class="calc-controls">
                     <div class="calc-slider-group">
                         <div class="slider-header">
-                            <span class="slider-label" data-i18n="calc_rev_label"></span>
-                            <span id="calcRevDisplay" class="slider-val">֏ 25,000,000</span>
+                            <label id="revLabel" for="calcRevSlider" class="slider-label" data-i18n="calc_rev_label">Տարեկան Շրջանառություն</label>
+                            <input id="calcRevDisplay" class="slider-val" inputmode="numeric" value="֏ 25,000,000" aria-labelledby="revLabel" aria-describedby="calcRevDisplayError">
                         </div>
-                        <input type="range" id="calcRevSlider" min="3000000" max="250000000" step="1000000" value="25000000" class="apple-range" />
-                        <div class="slider-ticks">
+                        <p class="amount-error" id="calcRevDisplayError" role="alert"></p>
+                        <input type="range" id="calcRevSlider" min="3000000" max="250000000" step="1" value="25000000" class="apple-range" />
+                        <div class="slider-ticks" aria-hidden="true">
                             <span>֏ 3M</span>
-                            <span>֏ 50M</span>
-                            <span>֏ 120M</span>
-                            <span>֏ 250M+</span>
+                            <span>֏ 250M</span>
                         </div>
                     </div>
 
                     <div class="calc-industry-group">
-                        <span class="group-label" data-i18n="calc_industry_label"></span>
+                        <span class="group-label" data-i18n="calc_industry_label">Գործունեության Ոլորտ</span>
                         <div class="industry-buttons" id="calcIndustryGroup">
                             <button type="button" class="ind-btn active" data-ind="it">
-                                <i class="bi bi-laptop"></i> <span data-i18n="calc_ind_it"></span>
+                                <i class="bi bi-laptop"></i> <span data-i18n="calc_ind_it">ՏՏ / Ստարտափ</span>
                             </button>
                             <button type="button" class="ind-btn" data-ind="trade">
-                                <i class="bi bi-shop"></i> <span data-i18n="calc_ind_trade"></span>
+                                <i class="bi bi-shop"></i> <span data-i18n="calc_ind_trade">Առևտուր</span>
                             </button>
                             <button type="button" class="ind-btn" data-ind="services">
-                                <i class="bi bi-briefcase"></i> <span data-i18n="calc_ind_services"></span>
+                                <i class="bi bi-briefcase"></i> <span data-i18n="calc_ind_services">Ծառայություններ</span>
                             </button>
                             <button type="button" class="ind-btn" data-ind="prod">
-                                <i class="bi bi-gear-wide-connected"></i> <span data-i18n="calc_ind_prod"></span>
+                                <i class="bi bi-gear-wide-connected"></i> <span data-i18n="calc_ind_prod">Արտադրություն</span>
                             </button>
                         </div>
                     </div>
@@ -547,12 +534,13 @@
 
                 <div class="calc-results-card">
                     <div class="calc-result-metric primary">
-                        <span class="metric-caption" data-i18n="calc_stat_save_title"></span>
+                        <span class="metric-caption" data-i18n="calc_stat_save_title">Տարեկան խնայողության օրինակ</span>
                         <div class="metric-big-number">
                             <span class="currency">֏</span>
                             <span id="calcSavingsVal" class="number">3,800,000</span>
-                            <span class="period">/ տարի</span>
+
                         </div>
+                        <p id="rateNote"></p>
                         <div class="savings-glow-bar"><div class="glow-fill" id="calcGlowFill" style="width: 55%;"></div></div>
                     </div>
 
@@ -567,7 +555,7 @@
                                     </div>
                                     <span class="pass-status-pill" id="calcPkgBadge"><i class="bi bi-patch-check-fill"></i> 0% ՏՈՒԳԱՆՔ</span>
                                 </div>
-                                
+
                                 <div class="pass-body">
                                     <span class="pass-caption" data-i18n="calc_stat_tier_title">Առաջարկվող Փաթեթ</span>
                                     <h3 id="calcTierVal" class="pass-tier-name">IT Venture Pro (Շրջհարկ)</h3>
@@ -587,15 +575,15 @@
 
                                 <div class="pass-footer-row">
                                     <span class="pass-serial"><i class="bi bi-person-check-fill"></i> <span id="calcPkgLead">Անձնական ավագ հաշվապահ</span></span>
-                                    <span class="pass-flip-hint"><i class="bi bi-shield-lock-fill"></i> <span data-i18n="wallet_card_flip">Երաշխիք</span></span>
+                                    <button type="button" class="pass-flip-hint"><i class="bi bi-shield-lock-fill"></i> <span data-i18n="wallet_card_flip">Շրջել քարտը</span></button>
                                 </div>
                                 <div class="pass-shine"></div>
                             </div>
 
-                            <div class="pass-face pass-back">
+                            <div class="pass-face pass-back" inert>
                                 <div class="pass-back-content">
                                     <div class="back-seal"><i class="bi bi-shield-fill-check"></i></div>
-                                    <h4 data-i18n="wallet_card_back_title">HM Consulting Պաշտոնական Երաշխիք</h4>
+                                    <h4 data-i18n="wallet_card_back_title">HM Consulting Երաշխիք</h4>
                                     <p data-i18n="wallet_card_back_desc">ՊԵԿ ստուգումների լիակատար պատասխանատվություն, 0% տուգանքի երաշխիք և NDA գաղտնիություն:</p>
                                     <div class="back-features">
                                         <div class="back-feat-item"><i class="bi bi-lock-fill text-orange"></i> 100% NDA Գաղտնիություն</div>
@@ -603,6 +591,7 @@
                                         <div class="back-feat-item"><i class="bi bi-award-fill text-blue"></i> 10+ Տարվա փորձառություն</div>
                                     </div>
                                     <div class="back-badge"><i class="bi bi-shield-shaded"></i> ԼԻԱՐԺԵՔ ՊԵԿ ՊԱՇՏՊԱՆՈՒԹՅՈՒՆ</div>
+                                    <button type="button" class="pass-flip-hint" data-i18n="wallet_return">Վերադառնալ փաթեթին</button>
                                 </div>
                             </div>
                         </div>
@@ -621,9 +610,9 @@
     <section id="reviews" class="reviews-section">
         <div class="reviews-container">
             <div class="reviews-header">
-                <div class="section-tag"><i class="bi bi-chat-square-quote-fill"></i> <span data-i18n="reviews_badge"></span></div>
-                <h2 class="hh" data-i18n="reviews_title"></h2>
-                <p class="pp" data-i18n="reviews_subtitle"></p>
+                <div class="section-tag"><i class="bi bi-chat-square-quote-fill"></i> <span data-i18n="reviews_badge">Հաճախորդների Կարծիքներ</span></div>
+                <h2 class="hh" data-i18n="reviews_title">Ինչ Են Ասում Մեր Գործընկերները</h2>
+                <p class="pp" data-i18n="reviews_subtitle">Հաճախորդների փորձը մեր թիմի հետ</p>
             </div>
 
             <div class="testimonials-slider">
@@ -643,16 +632,16 @@
                                     <i class="bi bi-star-fill"></i>
                                     <i class="bi bi-star-fill"></i>
                                 </div>
-                                <span class="ind-tag" data-i18n="rev1_tag"></span>
+                                <span class="ind-tag" data-i18n="rev1_tag">ՏՏ Ոլորտ</span>
                             </div>
-                            <blockquote class="testimonial-quote" data-i18n="rev1_quote"></blockquote>
+                            <blockquote class="testimonial-quote" data-i18n="rev1_quote">HM Consulting-ը կատարյալ կարգավորեց մեր ՏՏ հարկային արտոնությունները և հաշվապահությունը: ՊԵԿ-ի բոլոր ստուգումներն անցել ենք 0 տուգանքով:</blockquote>
                             <div class="client-meta">
                                 <div class="client-avatar avatar-1">AG</div>
                                 <div class="client-info">
-                                    <h4 data-i18n="rev1_author"></h4>
-                                    <span data-i18n="rev1_role"></span>
+                                    <h4 data-i18n="rev1_author">Արամ Գրիգորյան</h4>
+                                    <span data-i18n="rev1_role">Գործադիր Տնօրեն, TechWave Solutions</span>
                                 </div>
-                                <i class="bi bi-patch-check-fill verified-badge" title="Verified Client"></i>
+
                             </div>
                         </div>
 
@@ -666,16 +655,16 @@
                                     <i class="bi bi-star-fill"></i>
                                     <i class="bi bi-star-fill"></i>
                                 </div>
-                                <span class="ind-tag" data-i18n="rev2_tag"></span>
+                                <span class="ind-tag" data-i18n="rev2_tag">Առևտուր &amp; Ռիթեյլ</span>
                             </div>
-                            <blockquote class="testimonial-quote" data-i18n="rev2_quote"></blockquote>
+                            <blockquote class="testimonial-quote" data-i18n="rev2_quote">Արդեն 4 տարի է աշխատում ենք միասին: Հաշվետվությունները միշտ ճշգրիտ են, իսկ հարկային օպտիմալացման շնորհիվ խնայել ենք զգալի միջոցներ:</blockquote>
                             <div class="client-meta">
                                 <div class="client-avatar avatar-2">AS</div>
                                 <div class="client-info">
-                                    <h4 data-i18n="rev2_author"></h4>
-                                    <span data-i18n="rev2_role"></span>
+                                    <h4 data-i18n="rev2_author">Աննա Սարգսյան</h4>
+                                    <span data-i18n="rev2_role">Ֆինանսական Տնօրեն, Elite Retail</span>
                                 </div>
-                                <i class="bi bi-patch-check-fill verified-badge" title="Verified Client"></i>
+
                             </div>
                         </div>
 
@@ -689,16 +678,16 @@
                                     <i class="bi bi-star-fill"></i>
                                     <i class="bi bi-star-fill"></i>
                                 </div>
-                                <span class="ind-tag" data-i18n="rev3_tag"></span>
+                                <span class="ind-tag" data-i18n="rev3_tag">Լոգիստիկա</span>
                             </div>
-                            <blockquote class="testimonial-quote" data-i18n="rev3_quote"></blockquote>
+                            <blockquote class="testimonial-quote" data-i18n="rev3_quote">Ամբողջ աշխատավարձային ֆոնդը և 1C/ArmSoft հաշվառումը վստահել ենք HM-ին: Պրոֆեսիոնալիզմը և արագ արձագանքը բարձր մակարդակի վրա են:</blockquote>
                             <div class="client-meta">
                                 <div class="client-avatar avatar-3">KH</div>
                                 <div class="client-info">
-                                    <h4 data-i18n="rev3_author"></h4>
-                                    <span data-i18n="rev3_role"></span>
+                                    <h4 data-i18n="rev3_author">Կարեն Հովհաննիսյան</h4>
+                                    <span data-i18n="rev3_role">Հիմնադիր, Horizon Logistics</span>
                                 </div>
-                                <i class="bi bi-patch-check-fill verified-badge" title="Verified Client"></i>
+
                             </div>
                         </div>
                     </div>
@@ -711,28 +700,28 @@
 
             <!-- Dots Indicator -->
             <div id="revDots" class="carousel-dots">
-                <span class="dot active" data-index="0"></span>
-                <span class="dot" data-index="1"></span>
-                <span class="dot" data-index="2"></span>
+                <button type="button" class="dot active" data-index="0" aria-label="1 / 3"></button>
+                <button type="button" class="dot" data-index="1" aria-label="2 / 3"></button>
+                <button type="button" class="dot" data-index="2" aria-label="3 / 3"></button>
             </div>
 
             <!-- Trust Accreditation Ribbons -->
             <div class="trust-ribbon">
                 <div class="trust-ribbon-item">
                     <i class="bi bi-shield-check"></i>
-                    <span data-i18n="badge_pek"></span>
+                    <span data-i18n="badge_pek">ՊԵԿ Օրենսդրական Համապատասխանություն</span>
                 </div>
                 <div class="trust-ribbon-item">
                     <i class="bi bi-laptop"></i>
-                    <span data-i18n="badge_software"></span>
+                    <span data-i18n="badge_software">ArmSoft &amp; 1C Պաշտոնական Համակարգ</span>
                 </div>
                 <div class="trust-ribbon-item">
                     <i class="bi bi-file-earmark-lock2-fill"></i>
-                    <span data-i18n="badge_nda"></span>
+                    <span data-i18n="badge_nda">100% Գաղտնիության Երաշխիք &amp; NDA</span>
                 </div>
                 <div class="trust-ribbon-item">
                     <i class="bi bi-award-fill"></i>
-                    <span data-i18n="badge_insured"></span>
+                    <span data-i18n="badge_insured">Պատասխանատվության Ապահովագրություն</span>
                 </div>
             </div>
         </div>
@@ -740,14 +729,14 @@
 
     <section id="contactUs">
         <div id="contact">
-            <h2 class="hh" data-i18n="text_42"></h2>
-            <p class="pp" data-i18n="text_43"></p>
+            <h2 class="hh" data-i18n="text_42">Կապ Մեզ Հետ</h2>
+            <p class="pp" data-i18n="text_43">Կապվեք մեզ հետ անվճար խորհրդատվության համար</p>
         </div>
         <div class="con">
             <div id="cont">
                 <div class="future">
-                    <h2 class="hh" data-i18n="text_44"></h2>
-                    <p class="pp" data-i18n="text_45"></p>
+                    <h2 class="hh" data-i18n="text_44">Խոսենք Ձեր Ֆինանսական Ապագայի Մասին</h2>
+                    <p class="pp" data-i18n="text_45">Մենք այստեղ ենք՝ օգնելու Ձեզ բոլոր հարկային և հաշվապահական կարիքների հարցում։ Դիմեք մեզ՝ խորհրդատվություն նշանակելու կամ ցանկացած հարց տալու համար։</p>
                 </div>
                 <div id="contInfo">
                     <!-- <div class="row"> -->
@@ -758,8 +747,8 @@
                             </path>
                         </svg>
                         <div>
-                            <h3 data-i18n="text_46"></h3>
-                            <p data-i18n="text_47"></p>
+                            <h3 data-i18n="text_46">Այցելություն գրասենյակ</h3>
+                            <p><a href="tel:+37455238228" data-i18n="text_47">Զանգահարեք՝ հասցեն ճշտելու համար</a></p>
                         </div>
                     </div>
                     <div class="contInf">
@@ -769,7 +758,7 @@
                                 fill-rule="evenodd"></path>
                         </svg>
                         <div>
-                            <h3 data-i18n="text_48"></h3>
+                            <h3 data-i18n="text_48">Հեռախոս</h3>
                             <p><a href="tel:+37455238228" style="color: inherit; text-decoration: none;">+374 55 238228</a></p>
                         </div>
                     </div>
@@ -782,8 +771,8 @@
                             </path>
                         </svg>
                         <div>
-                            <h3 data-i18n="text_49"></h3>
-                            <p>info@harkayin.am</p>
+                            <h3 data-i18n="text_49">Էլ․ փոստ</h3>
+                            <p><a href="mailto:info@harkayin.am">info@harkayin.am</a></p>
                         </div>
                     </div>
                     <div class="contInf">
@@ -793,7 +782,7 @@
                             </path>
                         </svg>
                         <div>
-                            <h3 data-i18n="text_50"></h3>
+                            <h3 data-i18n="text_50">Աշխատանքային ժամեր</h3>
                             <p data-i18n="text_52"><br /></p>
                         </div>
                     </div>
@@ -804,44 +793,44 @@
             <!-- High-Converting On-Page Consultation Form -->
             <form id="contUs" class="consultation-form onpage-form">
                 <div class="form-header">
-                    <span class="form-badge"><i class="bi bi-shield-check"></i> <span data-i18n="form_guarantee"></span></span>
-                    <h3 data-i18n="modal_title"></h3>
-                    <p data-i18n="modal_subtitle"></p>
+                    <span class="form-badge"><i class="bi bi-shield-check"></i> <span data-i18n="form_guarantee">100% Գաղտնիության երաշխիք: Տվյալները պաշտպանված են:</span></span>
+                    <h3 data-i18n="modal_title">Ամրագրել Անվճար Խորհրդատվություն</h3>
+                    <p data-i18n="modal_subtitle">Լրացրեք հայտը, և մեր ավագ մասնագետը կկապվի Ձեզ հետ 15 րոպեի ընթացքում:</p>
                 </div>
                 <div class="form-field">
-                    <label data-i18n="form_name"></label>
-                    <input type="text" name="name" required placeholder="Ձեր Անունը / Ընկերությունը" data-i18n-ph="form_name" />
+                    <label data-i18n="form_name">Ձեր Անունը / Ընկերության Անվանումը</label>
+                    <input type="text" name="name" autocomplete="name" required pattern=".*\S.*" placeholder="Ձեր Անունը / Ընկերությունը" data-i18n-ph="form_name" />
                 </div>
                 <div class="form-field">
-                    <label data-i18n="form_phone"></label>
-                    <input type="tel" name="phone" required placeholder="+374 (__) __-__-__" data-i18n-ph="form_phone" />
+                    <label data-i18n="form_phone">Հեռախոսահամար (+374 ...)</label>
+                    <input type="tel" autocomplete="tel" maxlength="25" name="phone" required placeholder="+374 (__) __-__-__" data-i18n-ph="form_phone" />
                 </div>
                 <div class="form-field">
-                    <label data-i18n="form_email"></label>
-                    <input type="email" name="email" placeholder="example@mail.com" data-i18n-ph="form_email" />
+                    <label data-i18n="form_email">Էլ․ փոստ</label>
+                    <input type="email" autocomplete="email" name="email" placeholder="example@mail.com" data-i18n-ph="form_email" />
                 </div>
                 <div class="form-field">
-                    <label data-i18n="form_service"></label>
+                    <label data-i18n="form_service">Ընտրեք Ծառայությունը</label>
                     <select name="service" required>
-                        <option value="" disabled selected data-i18n="form_service"></option>
-                        <option value="tax" data-i18n="form_service_tax"></option>
-                        <option value="accounting" data-i18n="form_service_acc"></option>
-                        <option value="audit" data-i18n="form_service_audit"></option>
-                        <option value="financial_planning" data-i18n="form_service_fin"></option>
+                        <option value="" disabled selected data-i18n="form_service">Ընտրեք Ծառայությունը</option>
+                        <option value="tax" data-i18n="form_service_tax">Հարկային Խորհրդատվություն և Հաշվետվություններ</option>
+                        <option value="accounting" data-i18n="form_service_acc">Ամբողջական Հաշվապահական Սպասարկում</option>
+                        <option value="audit" data-i18n="form_service_audit">Աուդիտ և Ռիսկերի Գնահատում</option>
+                        <option value="financial_planning" data-i18n="form_service_fin">Ֆինանսական Պլանավորում</option>
                     </select>
                 </div>
                 <div class="form-field">
-                    <label data-i18n="form_message"></label>
+                    <label data-i18n="form_message">Կարճ նկարագրեք Ձեր հարցը (ըստ ցանկության)</label>
                     <textarea name="message" id="message" rows="3" placeholder="Կարճ նկարագրեք Ձեր հարցը..." data-i18n-ph="form_message"></textarea>
                 </div>
                 <button type="submit" id="submit" class="form-submit-btn">
-                    <span class="btn-text" data-i18n="form_submit"></span>
+                    <span class="btn-text" data-i18n="form_submit">Շարունակել WhatsApp-ում</span>
                     <i class="bi bi-arrow-right"></i>
                 </button>
                 <div id="onpageSuccess" class="form-success-message" style="display: none;">
                     <i class="bi bi-check-circle-fill"></i>
-                    <strong data-i18n="form_success_title"></strong>
-                    <span data-i18n="form_success_desc"></span>
+                    <strong data-i18n="form_success_title">Շնորհակալություն:</strong>
+                    <span data-i18n="form_success_desc">Ձեր հայտը հաջողությամբ ընդունված է: Մենք շուտով կկապվենք Ձեզ հետ:</span>
                 </div>
             </form>
         </div>
@@ -873,31 +862,32 @@
                             fill="#D76E23"></path>
                     </svg>
                 </h1>
-                <p class="pp" data-i18n="text_54"></p>
+                <p class="pp" data-i18n="text_54">Մասնագիտական հարկային և հաշվապահական ծառայություններ, որոնք ապահովում են հոգեկան հանգստություն և ֆինանսական հստակություն անհատների և ձեռնարկությունների համար։</p>
             </div>
             <div class="foot">
-                <h1 class="hh" data-i18n="text_55"></h1>
+                <h1 class="hh" data-i18n="text_55">Արագ Հղումներ</h1>
                 <ol>
-                    <li><a data-i18n="text_56" href="#main"></a></li>
-                    <li><a data-i18n="text_57" href="#aboutUs"></a></li>
-                    <li><a data-i18n="text_58" href="#services"></a></li>
+                    <li><a data-i18n="text_56" href="#main">Գլխավոր</a></li>
+                    <li><a data-i18n="text_57" href="#aboutUs">Մեր մասին</a></li>
+                    <li><a data-i18n="text_58" href="#services">Ծառայություններ</a></li>
 
-                    <li><a data-i18n="text_60" href="#contactUs"></a></li>
+                    <li><a data-i18n="text_60" href="#contactUs">Կապ</a></li>
                 </ol>
             </div>
             <div class="foot">
-                <h1 class="hh" data-i18n="text_61"></h1>
+                <h1 class="hh" data-i18n="text_61">Ծառայություններ</h1>
                 <ol>
-                    <li><a data-i18n="text_62" href="#services"></a></li>
-                    <li><a data-i18n="text_63" href="#services"></a></li>
-                    <li><a data-i18n="text_64" href="#services"></a></li>
-                    <li><a data-i18n="text_65" href="#tax"></a></li>
-                    <li><a data-i18n="text_66" href="#tax"></a></li>
+                    <li><a data-i18n="text_62" href="#tax">Հարկային հաշվետվությունների պատրաստում</a></li>
+                    <li><a data-i18n="text_63" href="#fin">Ֆինանսական պլանավորում</a></li>
+                    <li><a data-i18n="text_64" href="#buss">Բիզնեսի հաշվապահություն</a></li>
+                    <li><a data-i18n="text_65" href="#tAdv">Հարկային խորհրդատվություն</a></li>
+                    <li><a data-i18n="text_66" href="#aud">Աուդիտի աջակցություն</a></li>
+                    <li><a data-i18n="text_hr_title" href="#hr">Աշխատավարձ &amp; Կադրային Հաշվառում</a></li>
                 </ol>
             </div>
         </div>
         <div id="c">
-            <p data-i18n="text_68"></p>
+            <p data-i18n="text_68">© 2025 HM Consulting. Բոլոր իրավունքները պաշտպանված են:</p>
         </div>
     </footer>
 
@@ -906,20 +896,20 @@
         <button id="floatingBookBtn" class="floating-btn floating-book" title="Book Free Consultation" aria-label="Book Consultation">
             <span class="floating-pulse"></span>
             <i class="bi bi-calendar2-check-fill"></i>
-            <span class="floating-label" data-i18n="floating_book"></span>
+            <span class="floating-label" data-i18n="floating_book">Անվճար Խորհրդատվություն</span>
         </button>
         <a id="floatingWhatsappBtn" class="floating-btn floating-wa" href="https://wa.me/37455238228" target="_blank" rel="noopener noreferrer" title="WhatsApp Chat" aria-label="WhatsApp">
             <i class="bi bi-whatsapp"></i>
-            <span class="floating-label" data-i18n="floating_whatsapp"></span>
+            <span class="floating-label" data-i18n="floating_whatsapp">WhatsApp Չաթ</span>
         </a>
         <a id="floatingCallBtn" class="floating-btn floating-call" href="tel:+37455238228" title="Direct Call" aria-label="Call">
             <i class="bi bi-telephone-fill"></i>
-            <span class="floating-label" data-i18n="floating_call"></span>
+            <span class="floating-label" data-i18n="floating_call">Զանգահարել</span>
         </a>
     </div>
 
     <!-- Consultation Modal (iOS Step Sheet & Drawer - Feature 6) -->
-    <div id="consultationModal" class="modal-backdrop sheet-backdrop" aria-hidden="true" role="dialog">
+    <dialog id="consultationModal" class="modal-backdrop sheet-backdrop" aria-label="Consultation">
         <div class="modal-card sheet-modal-card" id="sheetModalCard">
             <!-- iOS Grab Handle -->
             <div class="sheet-grab-bar" id="sheetGrabBar">
@@ -939,7 +929,7 @@
 
             <div class="wizard-meta-row">
                 <span class="step-indicator-badge" id="stepIndicatorBadge">Քայլ 1 / 4</span>
-                <span class="form-badge"><i class="bi bi-shield-check"></i> <span data-i18n="form_guarantee"></span></span>
+                <span class="form-badge"><i class="bi bi-shield-check"></i> <span data-i18n="form_guarantee">100% Գաղտնիության երաշխիք: Տվյալները պաշտպանված են:</span></span>
             </div>
 
             <form id="modalForm" class="consultation-form wizard-form">
@@ -1069,41 +1059,36 @@
 
                     <div class="form-row">
                         <div class="form-field">
-                            <label data-i18n="form_name"></label>
-                            <input type="text" name="name" required placeholder="Ձեր Անունը / Ընկերությունը" data-i18n-ph="form_name" id="wizardNameInput" />
+                            <label data-i18n="form_name">Ձեր Անունը / Ընկերության Անվանումը</label>
+                            <input type="text" name="name" autocomplete="name" required pattern=".*\S.*" placeholder="Ձեր Անունը / Ընկերությունը" data-i18n-ph="form_name" id="wizardNameInput" />
                         </div>
                         <div class="form-field">
-                            <label data-i18n="form_phone"></label>
-                            <input type="tel" name="phone" required placeholder="+374 (__) __-__-__" data-i18n-ph="form_phone" id="wizardPhoneInput" />
+                            <label data-i18n="form_phone">Հեռախոսահամար (+374 ...)</label>
+                            <input type="tel" autocomplete="tel" maxlength="25" name="phone" required placeholder="+374 (__) __-__-__" data-i18n-ph="form_phone" id="wizardPhoneInput" />
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-field">
-                            <label data-i18n="form_email"></label>
-                            <input type="email" name="email" placeholder="example@mail.com" data-i18n-ph="form_email" id="wizardEmailInput" />
+                            <label data-i18n="form_email">Էլ․ փոստ</label>
+                            <input type="email" autocomplete="email" name="email" placeholder="example@mail.com" data-i18n-ph="form_email" id="wizardEmailInput" />
                         </div>
                     </div>
 
                     <button type="submit" class="form-submit-btn wizard-submit-btn">
-                        <span class="btn-text" data-i18n="form_submit"></span>
+                        <span class="btn-text" data-i18n="form_submit">Շարունակել WhatsApp-ում</span>
                         <i class="bi bi-arrow-right"></i>
                     </button>
 
-                    <div class="instant-handshake-wrapper">
-                        <a href="https://wa.me/37455238228" target="_blank" rel="noopener noreferrer" class="instant-wa-btn" id="instantWaBtn">
-                            <i class="bi bi-whatsapp"></i>
-                            <span data-i18n="btn_instant_wa">Անմիջապես կապվել WhatsApp-ով</span>
-                        </a>
-                    </div>
+
                 </div>
             </form>
 
             <div id="modalSuccess" class="form-success-message" style="display: none;">
                 <i class="bi bi-check-circle-fill"></i>
-                <h3 data-i18n="form_success_title"></h3>
-                <p data-i18n="form_success_desc"></p>
+                <h3 data-i18n="form_success_title">Շնորհակալություն:</h3>
+                <p data-i18n="form_success_desc">Ձեր հայտը հաջողությամբ ընդունված է: Մենք շուտով կկապվենք Ձեզ հետ:</p>
             </div>
         </div>
-    </div>
+    </dialog>
 </body>
 </html>

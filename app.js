@@ -128,7 +128,7 @@ function handleScroll() {
   }
 
   updateActiveNav();
-  updateParallaxPics(scrollPos);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) updateParallaxPics(scrollPos);
 }
 
 window.addEventListener("scroll", handleScroll, { passive: true });
@@ -331,16 +331,40 @@ function animateSavingsTicker() {
   savingsAnimId = requestAnimationFrame(animateSavingsTicker);
 }
 
+// Equal monthly turnover, accumulated through the selected quarter.
+const quarterButtons = document.querySelectorAll(".quarters button");
+function showProjection() {
+  const quarter = [...quarterButtons].findIndex(button => button.getAttribute("aria-pressed") === "true") + 1;
+  document.getElementById("quarterTotal").textContent = formatDram(calcRevSlider.value * quarter / 4);
+}
+quarterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    quarterButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    showProjection();
+  });
+});
+
 function updateCalculator(skipLerp = false) {
   if (!calcRevSlider) return;
   const rev = +calcRevSlider.value;
-  if (calcRevDisplay) calcRevDisplay.textContent = formatDram(rev);
+  for (const field of [calcRevDisplay, document.getElementById("annual")]) {
+    field.removeAttribute("aria-invalid");
+    document.getElementById(field.id + "Error").textContent = "";
+  }
+  showProjection();
+  calcRevDisplay.value = formatDram(rev);
+  document.getElementById("annual").value = rev.toLocaleString("en-US");
+  document.getElementById("monthly").textContent = formatDram(rev / 12);
+  document.getElementById("quarter").textContent = formatDram(rev / 4);
 
   // Dynamic slider track fill with Apple accent (SKILL.md §1, §2)
   const min = +calcRevSlider.min || 3000000;
   const max = +calcRevSlider.max || 250000000;
   const pct = Math.min(Math.max(((rev - min) / (max - min)) * 100, 0), 100);
-  calcRevSlider.style.background = `linear-gradient(to right, var(--und-color) 0%, var(--und-color) ${pct}%, rgba(12, 77, 125, 0.12) ${pct}%, rgba(12, 77, 125, 0.12) 100%)`;
+  calcRevSlider.setAttribute("aria-valuetext", formatDram(rev));
+  // The thumb center travels between two 14px insets.
+  const fill = `calc(${pct}% + ${14 - 0.28 * pct}px)`;
+  calcRevSlider.style.background = `linear-gradient(to right, var(--und-color) 0%, var(--und-color) ${fill}, rgba(12, 77, 125, 0.12) ${fill}, rgba(12, 77, 125, 0.12) 100%)`;
 
   let rate = 0.15;
   if (currentIndustry === "it") rate = 0.15;
@@ -348,11 +372,12 @@ function updateCalculator(skipLerp = false) {
   else if (currentIndustry === "services") rate = 0.12;
   else if (currentIndustry === "prod") rate = 0.14;
 
-  const isHy = (localStorage.getItem("lang") || "hy") === "hy";
+  const isHy = document.documentElement.lang === "hy";
   const pkg = getPackageTierDetails(currentIndustry, rev, isHy);
 
+  document.getElementById("rateNote").textContent = formatDram(rev) + " × " + Math.round(rate * 100) + "%";
   targetSavings = Math.round(rev * rate);
-  if (skipLerp) {
+  if (skipLerp || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     displayedSavings = targetSavings;
     if (calcSavingsVal) calcSavingsVal.textContent = targetSavings.toLocaleString("en-US");
   } else {
@@ -365,7 +390,7 @@ function updateCalculator(skipLerp = false) {
   if (calcTierVal) calcTierVal.textContent = pkg.tierName;
   if (calcPkgIndustry) calcPkgIndustry.textContent = pkg.industryTag;
   if (calcPkgBadge) {
-    calcPkgBadge.innerHTML = `<i class="bi bi-shield-check"></i> 0% ${isHy ? "ՏՈՒԳԱՆՔ" : "PENALTY"}`;
+    calcPkgBadge.textContent = isHy ? "Օրինակ" : "Example";
   }
   if (calcRegimeVal) {
     calcRegimeVal.innerHTML = `<i class="bi bi-receipt-cutoff"></i> <span>${pkg.regimeText}</span>`;
@@ -391,8 +416,61 @@ function updateCalculator(skipLerp = false) {
   }
 }
 
+for (const input of [calcRevDisplay, document.getElementById("annual")]) {
+  input.addEventListener("focus", () => input.select());
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") input.blur();
+  });
+  // Group digits as they change, keeping the caret next to the same digit.
+  input.addEventListener("input", event => {
+    if (event.isComposing) return;
+    const raw = input.value;
+    const digits = raw.replace(/^֏\s*/, "").replace(/[,\s]/g, "");
+    if (!/^\d{1,15}$/.test(digits)) return;
+    const right = raw.slice(input.selectionStart).replace(/\D/g, "").length;
+    const amount = Number(digits);
+    if (amount >= +calcRevSlider.min && amount <= +calcRevSlider.max) {
+      calcRevSlider.value = amount;
+      updateCalculator(true);
+    } else {
+      input.value = input === calcRevDisplay ? formatDram(amount) : amount.toLocaleString("en-US");
+    }
+    let caret = input.value.length;
+    for (let count = 0; caret > 0 && count < right;) {
+      if (/\d/.test(input.value[--caret])) count++;
+    }
+    if (event.inputType === "deleteContentBackward" && input.value[caret - 1] === ",") caret--;
+    input.setSelectionRange(caret, caret);
+  });
+  input.addEventListener("change", () => {
+    const digits = input.value.trim().replace(/^֏\s*/, "").replace(/[,\s]/g, "");
+    const value = Number(digits);
+    if (!/^\d+$/.test(digits) ||
+        value < +calcRevSlider.min || value > +calcRevSlider.max) {
+      input.setAttribute("aria-invalid", "true");
+      document.getElementById(input.id + "Error").textContent = document.documentElement.lang === "hy"
+        ? "Մուտքագրեք 3,000,000-ից 250,000,000 դրամ։ Հաշվարկը չի փոխվել։"
+        : "Enter 3,000,000 to 250,000,000 AMD. The estimate is unchanged.";
+      return;
+    }
+    calcRevSlider.value = value;
+    updateCalculator(true);
+  });
+}
+
 if (calcRevSlider) {
-  calcRevSlider.addEventListener("input", () => updateCalculator(false));
+  // Drag in whole millions while preserving exact typed amounts.
+  calcRevSlider.addEventListener("input", () => {
+    calcRevSlider.value = Math.round(+calcRevSlider.value / 1e6) * 1e6;
+    updateCalculator(false);
+  });
+  calcRevSlider.addEventListener("keydown", event => {
+    const delta = { ArrowLeft: -1, ArrowDown: -1, ArrowUp: 1, ArrowRight: 1 }[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    calcRevSlider.value = +calcRevSlider.value + delta * 1e6;
+    calcRevSlider.dispatchEvent(new Event("input", { bubbles: true }));
+  });
 }
 
 calcIndustryBtns.forEach(btn => {
@@ -425,17 +503,7 @@ calcIndustryBtns.forEach(btn => {
 });
 
 if (calcCtaBtn) {
-  calcCtaBtn.addEventListener("click", () => {
-    const messageInput = document.querySelector("#modalForm textarea[name='message']");
-    const serviceSelect = document.querySelector("#modalForm select[name='service']");
-    if (serviceSelect) {
-      serviceSelect.value = currentIndustry === "it" ? "tax" : "accounting";
-    }
-    if (messageInput && calcRevSlider) {
-      messageInput.value = `Հետաքրքրված եմ ${currentIndustry.toUpperCase()} փաթեթով (Տարեկան շրջանառություն՝ ${formatDram(+calcRevSlider.value)}):`;
-    }
-    openConsultationModal(e ? (e.currentTarget || e.target) : null);
-  });
+  calcCtaBtn.addEventListener("click", () => openConsultationModal(calcCtaBtn));
 }
 
 updateCalculator(true);
@@ -463,7 +531,10 @@ let colorMode = document.getElementById("colorMode");
 
 colorMode.addEventListener("click", () => {
   const currentMain = getComputedStyle(document.documentElement).getPropertyValue("--main-color").trim();
-  if (currentMain === "#0C4D7D") {
+  const dark = currentMain === "#0C4D7D";
+  document.documentElement.classList.toggle("night", dark);
+  localStorage.setItem("theme", dark ? "dark" : "light");
+  if (dark) {
     // Switch to Dark Mode (Apple Obsidian / Space Gray)
     colorMode.innerHTML = `
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-moon-fill" viewBox="0 0 16 16">
@@ -505,18 +576,26 @@ colorMode.addEventListener("click", () => {
 /* ===================================================
    i18n Multi-Language Translation System
 =================================================== */
-let translations = {};
+if (localStorage.getItem("theme") === "dark") colorMode.click();
 
-document.addEventListener("DOMContentLoaded", () => {
-  fetch("./json/lang.json")
-    .then(res => res.json())
-    .then(data => {
-      translations = data;
-      let lang = localStorage.getItem("lang") || "hy";
-      const sel = document.getElementById("languages");
-      if (sel) sel.value = lang;
-      changeLanguage(lang);
-    });
+// The Armenian markup is usable even if the dictionary is unavailable.
+let translations = {};
+document.addEventListener("DOMContentLoaded", async () => {
+  const picker = document.getElementById("languages");
+  picker.disabled = true;
+  try {
+    const response = await fetch("./json/lang.json", { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) throw new Error("Dictionary unavailable");
+    const data = await response.json();
+    if (!data?.hy?.headline || !data?.en?.headline) throw new Error("Incomplete dictionary");
+    translations = data;
+    picker.disabled = false;
+    changeLanguage(localStorage.getItem("lang") === "en" ? "en" : "hy");
+  } catch {
+    picker.value = "hy";
+    picker.title = "Թարգմանությունը հասանելի չէ։ Վերբեռնեք էջը։";
+    changeLanguage("hy");
+  }
 });
 
 function changeLanguage(lang) {
@@ -534,7 +613,8 @@ function changeLanguage(lang) {
     }
   });
 
-  localStorage.setItem("lang", lang);
+  document.documentElement.lang = lang;
+  if (translations[lang]) localStorage.setItem("lang", lang);
   const sel = document.getElementById("languages");
   if (sel) sel.value = lang;
 
@@ -561,8 +641,11 @@ function openConsultationModal(originEl) {
     } else if (modalCard) {
       modalCard.style.transformOrigin = "center center";
     }
+    const booking = document.getElementById("modalForm");
+    booking.dataset.topic = originEl?.querySelector?.(".service-content h2")?.textContent || "";
+    booking.dataset.fromCalculator = String(originEl === calcCtaBtn);
     consultationModal.classList.add("active");
-    consultationModal.setAttribute("aria-hidden", "false");
+    consultationModal.showModal();
     document.body.style.overflow = "hidden";
 
     // Auto-hide floating action dock while modal is open so it never clutters or overlaps
@@ -570,7 +653,7 @@ function openConsultationModal(originEl) {
     if (floatingDock) floatingDock.style.display = "none";
 
     if (typeof window.syncWizardWithCalculator === "function") {
-      window.syncWizardWithCalculator();
+      window.syncWizardWithCalculator(originEl);
     }
     if (typeof window.resetWizardStep === "function") {
       window.resetWizardStep();
@@ -581,7 +664,7 @@ function openConsultationModal(originEl) {
 function closeConsultationModal() {
   if (consultationModal) {
     consultationModal.classList.remove("active");
-    consultationModal.setAttribute("aria-hidden", "true");
+    consultationModal.close();
     document.body.style.overflow = "";
 
     // Restore floating action dock
@@ -606,74 +689,63 @@ if (consultationModal) {
   });
 }
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && consultationModal && consultationModal.classList.contains("active")) {
-    closeConsultationModal();
-  }
+consultationModal?.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeConsultationModal();
 });
 
 /* ===================================================
    Interactive Form Submissions with Feedback
 =================================================== */
-function setupFormSubmission(formEl, successEl) {
-  if (!formEl) return;
-  formEl.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const submitBtn = formEl.querySelector("button[type='submit']");
-    const currentLang = localStorage.getItem("lang") || "hy";
-    const sendingText = (translations[currentLang] && translations[currentLang]["form_sending"]) || "Ուղարկվում է...";
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      const originalHtml = submitBtn.innerHTML;
-      submitBtn.innerHTML = `<span>${sendingText}</span>`;
-
-      setTimeout(() => {
-        formEl.reset();
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalHtml;
-
-        if (successEl) {
-          successEl.style.display = "flex";
-          setTimeout(() => {
-            successEl.style.display = "none";
-            if (formEl.id === "modalForm") {
-              closeConsultationModal();
-            }
-          }, 3000);
-        }
-      }, 600);
+// Visitors review the draft in WhatsApp and send it themselves.
+for (const form of document.querySelectorAll("#modalForm, #contUs")) {
+  for (const field of form.querySelectorAll(".form-field")) {
+    const control = field.querySelector("input, select, textarea");
+    const label = field.querySelector("label");
+    if (control && label) {
+      control.id ||= form.id + "-" + control.name;
+      label.htmlFor = control.id;
     }
+  }
+  const phone = form.elements.namedItem("phone");
+  const validate = () => {
+    const valid = /^\+?[0-9]{7,15}$/.test(phone.value.replace(/[ ()-]/g, ""));
+    phone.setCustomValidity(valid || !phone.value ? "" :
+      document.documentElement.lang === "hy" ? "Մուտքագրեք 7–15 թվանշան" : "Enter 7–15 digits");
+  };
+  phone.addEventListener("input", validate);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    validate();
+    if (!form.reportValidity()) return;
+    const hy = document.documentElement.lang === "hy";
+    const lines = [hy ? "Ցանկանում եմ խորհրդատվություն ստանալ։" : "I would like a consultation."];
+    if (form.dataset.topic) lines.push(form.dataset.topic);
+    if (form.dataset.fromCalculator === "true" &&
+        form.elements.business_type.value === form.dataset.initialIndustry &&
+        form.elements.turnover_tier.value === form.dataset.initialTier) {
+      lines.push(calcTierVal.textContent + " · " + formatDram(+calcRevSlider.value));
+    }
+    if (form.id === "modalForm") lines.push(form.elements.namedItem("message").value);
+    for (const field of form.querySelectorAll(".form-field")) {
+      const input = field.querySelector("input, textarea, select");
+      if (!input?.value.trim()) continue;
+      const value = input.selectedOptions?.[0]?.textContent || input.value.trim();
+      lines.push(field.querySelector("label").textContent + ": " + value);
+    }
+    window.open("https://wa.me/37455238228?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+    form.reset();
+    validate();
   });
 }
-
-setupFormSubmission(document.getElementById("modalForm"), document.getElementById("modalSuccess"));
-setupFormSubmission(document.getElementById("contUs"), document.getElementById("onpageSuccess"));
 
 const headerCtaBtn = document.getElementById("headerCtaBtn");
 if (headerCtaBtn) {
   headerCtaBtn.addEventListener("click", openConsultationModal);
 }
 
-const serviceMap = {
-  tax: "tax",
-  fin: "financial_planning",
-  buss: "accounting",
-  tAdv: "tax",
-  aud: "audit",
-  hr: "accounting"
-};
-
 document.querySelectorAll(".service").forEach(card => {
-  card.addEventListener("click", () => {
-    const cardId = card.id;
-    const serviceValue = serviceMap[cardId] || "tax";
-    const modalSelect = document.querySelector("#modalForm select[name='service']");
-    if (modalSelect) {
-      modalSelect.value = serviceValue;
-    }
-    openConsultationModal(e ? (e.currentTarget || e.target) : null);
-  });
+  card.addEventListener("click", () => openConsultationModal(card));
 });
 
 /* ===================================================
@@ -688,7 +760,7 @@ const testimonialsViewport = document.querySelector(".testimonials-viewport");
 
 let currentReviewIndex = 0;
 const totalReviews = document.querySelectorAll(".testimonial-card").length || 3;
-let autoReviewInterval = null;
+
 
 function updateReviewSlide(index, withTransition = true) {
   currentReviewIndex = (index + totalReviews) % totalReviews;
@@ -698,34 +770,24 @@ function updateReviewSlide(index, withTransition = true) {
   }
   revDots.forEach((dot, idx) => {
     dot.classList.toggle("active", idx === currentReviewIndex);
+    dot.setAttribute("aria-current", String(idx === currentReviewIndex));
+    revTrack.children[idx].inert = idx !== currentReviewIndex;
   });
 }
 
-function startAutoSlide() {
-  stopAutoSlide();
-  autoReviewInterval = setInterval(() => {
-    updateReviewSlide(currentReviewIndex + 1);
-  }, 6500);
-}
-
-function stopAutoSlide() {
-  if (autoReviewInterval) {
-    clearInterval(autoReviewInterval);
-    autoReviewInterval = null;
-  }
-}
+updateReviewSlide(0, false);
 
 if (revPrev) {
   revPrev.addEventListener("click", () => {
     updateReviewSlide(currentReviewIndex - 1);
-    startAutoSlide();
+
   });
 }
 
 if (revNext) {
   revNext.addEventListener("click", () => {
     updateReviewSlide(currentReviewIndex + 1);
-    startAutoSlide();
+
   });
 }
 
@@ -733,7 +795,7 @@ revDots.forEach((dot) => {
   dot.addEventListener("click", () => {
     const idx = parseInt(dot.getAttribute("data-index"), 10);
     updateReviewSlide(idx);
-    startAutoSlide();
+
   });
 });
 
@@ -762,7 +824,7 @@ if (testimonialsViewport && revTrack) {
     lastTime = performance.now();
     velocity = 0;
     currentDeltaX = 0;
-    stopAutoSlide();
+
 
     testimonialsViewport.setPointerCapture(e.pointerId);
     revTrack.style.transition = "none";
@@ -816,24 +878,24 @@ if (testimonialsViewport && revTrack) {
       updateReviewSlide(currentReviewIndex);
     }
 
-    startAutoSlide();
+
   }
 
   testimonialsViewport.addEventListener("pointerup", handleDragEnd);
   testimonialsViewport.addEventListener("pointercancel", handleDragEnd);
 
-  testimonialsViewport.addEventListener("mouseenter", stopAutoSlide);
-  testimonialsViewport.addEventListener("mouseleave", startAutoSlide);
+
+
 }
 
-startAutoSlide();
+
 
 
 /* ===================================================
    1. Audio-Haptics Web Audio API Engine (Feature 1 - SKILL.md §13)
 =================================================== */
 let audioCtx = null;
-let hapticsEnabled = localStorage.getItem("haptics_enabled") !== "false";
+let hapticsEnabled = localStorage.getItem("haptics_enabled") === "true";
 
 function getAudioContext() {
   if (!audioCtx) {
@@ -917,78 +979,29 @@ if (colorMode) {
 =================================================== */
 const walletPassCard = document.getElementById("walletPassCard");
 if (walletPassCard) {
-  const passShine = walletPassCard.querySelector(".pass-shine");
-
-  walletPassCard.addEventListener("click", () => {
-    walletPassCard.classList.toggle("flipped");
-    playHapticTick(1050, 0.025, 0.06);
-  });
-
-  walletPassCard.addEventListener("pointermove", (e) => {
-    if (window.innerWidth <= 768) return; // Disable 3D tilt tracking on mobile/touch
-    if (walletPassCard.classList.contains("flipped")) return;
-    const rect = walletPassCard.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-    const rotX = ((y - cy) / cy) * -6.5;
-    const rotY = ((x - cx) / cx) * 6.5;
-
-    walletPassCard.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
-
-    if (passShine) {
-      passShine.style.opacity = "1";
-      passShine.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(255, 255, 255, 0.35) 0%, transparent 60%)`;
+  const front = walletPassCard.querySelector(".pass-front");
+  const back = walletPassCard.querySelector(".pass-back");
+  walletPassCard.addEventListener("click", event => {
+    const flipped = walletPassCard.classList.toggle("flipped");
+    front.inert = flipped;
+    back.inert = !flipped;
+    if (event.detail === 0) {
+      (flipped ? back : front).querySelector("button").focus({ preventScroll: true });
     }
-  });
-
-  walletPassCard.addEventListener("pointerleave", () => {
-    if (walletPassCard.classList.contains("flipped")) return;
-    walletPassCard.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
-    if (passShine) {
-      passShine.style.opacity = "0";
-    }
+    playHapticTick(1100, 0.012, 0.04);
   });
 }
 
 /* ===================================================
-   3. Armenian Tax Pulse Countdown Engine (Feature 5 - SKILL.md §16)
+   Tax filing consultation
 =================================================== */
-function updateTaxPulseCountdown() {
-  const now = new Date();
-  let deadline = new Date(now.getFullYear(), now.getMonth(), 20, 23, 59, 59);
-  if (now > deadline) {
-    deadline = new Date(now.getFullYear(), now.getMonth() + 1, 20, 23, 59, 59);
-  }
-  const diffMs = deadline - now;
-  if (diffMs <= 0) return;
-
-  const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-
-  const dEl = document.getElementById("taxDays");
-  const hEl = document.getElementById("taxHours");
-  const mEl = document.getElementById("taxMins");
-
-  if (dEl) dEl.textContent = String(days).padStart(2, "0");
-  if (hEl) hEl.textContent = String(hours).padStart(2, "0");
-  if (mEl) mEl.textContent = String(mins).padStart(2, "0");
-}
-
-setInterval(updateTaxPulseCountdown, 1000);
-updateTaxPulseCountdown();
-
 const taxPulseBtn = document.getElementById("taxPulseBtn");
 if (taxPulseBtn) {
   taxPulseBtn.addEventListener("click", (e) => {
     playHapticTick(1100, 0.02, 0.06);
-    const serviceSelect = document.querySelector("#modalForm select[name='service']");
-    const messageInput = document.querySelector("#modalForm textarea[name='message']");
-    if (serviceSelect) serviceSelect.value = "tax";
-    if (messageInput) messageInput.value = "Հետաքրքրված եմ ՊԵԿ ընթացիկ հաշվետվությունների և տուգանքների կանխարգելման ծառայությամբ:";
-    openConsultationModal(e ? (e.currentTarget || e.target) : null);
+    openConsultationModal(e.currentTarget);
+    document.getElementById("modalForm").dataset.topic =
+      document.documentElement.lang === "hy" ? "Հարկային հաշվետվությունների ժամկետներ" : "Tax filing deadlines";
   });
 }
 
@@ -1004,7 +1017,7 @@ if (taxPulseBtn) {
   const progressFill = document.getElementById("wizardProgressFill");
   const stepBadge = document.getElementById("stepIndicatorBadge");
   const steps = document.querySelectorAll(".wizard-step");
-  const waBtn = document.getElementById("instantWaBtn");
+
 
   // Hidden Form Fields
   const inputBiz = document.getElementById("wizardBizType");
@@ -1063,7 +1076,7 @@ if (taxPulseBtn) {
       if (inputGoal) inputGoal.value = wizardState.goal;
       if (inputService) inputService.value = wizardState.service;
       if (inputMessage) {
-        inputMessage.value = `[Հայտ Wizard-ից]: Ոլորտ: ${wizardState.bizText} | Շրջանառություն: ${wizardState.tierText} | Նպատակ: ${wizardState.goalText}`;
+        inputMessage.value = [wizardState.bizText, wizardState.tierText, wizardState.goalText].join(" / ");
       }
     }
   }
@@ -1094,7 +1107,7 @@ if (taxPulseBtn) {
       if (h4) wizardState.bizText = h4.textContent.trim();
       if (typeof playHapticTick === "function") playHapticTick(1200, 0.018, 0.06);
 
-      setTimeout(() => goToStep(2), 160);
+      goToStep(2);
     });
   });
 
@@ -1109,7 +1122,7 @@ if (taxPulseBtn) {
       if (strong) wizardState.tierText = strong.textContent.trim();
       if (typeof playHapticTick === "function") playHapticTick(1250, 0.018, 0.06);
 
-      setTimeout(() => goToStep(3), 160);
+      goToStep(3);
     });
   });
 
@@ -1124,12 +1137,24 @@ if (taxPulseBtn) {
       if (h4) wizardState.goalText = h4.textContent.trim();
       if (typeof playHapticTick === "function") playHapticTick(1300, 0.018, 0.06);
 
-      setTimeout(() => goToStep(4), 160);
+      goToStep(4);
     });
   });
 
   // Sync with Calculator on Modal Open
-  window.syncWizardWithCalculator = function() {
+  window.syncWizardWithCalculator = function(originEl) {
+    if (originEl === calcCtaBtn) {
+      const industry = currentIndustry === "prod" ? "mfg" : currentIndustry;
+      bizCards.forEach(card => {
+        const selected = card.dataset.biz === industry;
+        card.classList.toggle("active", selected);
+        if (selected) {
+          wizardState.biz = industry;
+          wizardState.bizText = card.querySelector("h4").textContent.trim();
+          wizardState.service = card.dataset.service || "tax";
+        }
+      });
+    }
     const revSlider = document.getElementById("calcRevSlider");
     if (revSlider && tierPills.length > 0) {
       const rev = +revSlider.value;
@@ -1149,44 +1174,10 @@ if (taxPulseBtn) {
         }
       });
     }
+    const booking = document.getElementById("modalForm");
+    booking.dataset.initialIndustry = wizardState.biz;
+    booking.dataset.initialTier = wizardState.tier;
   };
-
-  // WhatsApp Handshake Button (+374 55 238228)
-  function getWhatsAppHandshakeUrl() {
-    const nameInput = document.getElementById("wizardNameInput");
-    const phoneInput = document.getElementById("wizardPhoneInput");
-    const name = nameInput ? nameInput.value.trim() : "";
-    const phone = phoneInput ? phoneInput.value.trim() : "";
-
-    const isHy = (document.documentElement.lang || 'hy') === 'hy';
-    let text = isHy
-      ? 'Ողջույն HM Consulting, ցանկանում եմ խորհրդատվություն ստանալ:\n'
-      : 'Hello HM Consulting, I would like to request a consultation:\n';
-    text += isHy ? `• Ոլորտ: ${wizardState.bizText}\n` : `• Industry: ${wizardState.bizText}\n`;
-    text += isHy ? `• Շրջանառություն: ${wizardState.tierText}\n` : `• Turnover: ${wizardState.tierText}\n`;
-    text += isHy ? `• Նպատակ: ${wizardState.goalText}` : `• Goal: ${wizardState.goalText}`;
-    if (name) text += isHy ? `\n• Անուն: ${name}` : `\n• Name: ${name}`;
-    if (phone) text += isHy ? `\n• Հեռախոս: ${phone}` : `\n• Phone: ${phone}`;
-
-    return `https://wa.me/37455238228?text=${encodeURIComponent(text)}`;
-  }
-
-  if (waBtn) {
-    // Proactively refresh href on touch/click/pointerdown
-    const refreshWaHref = () => {
-      waBtn.href = getWhatsAppHandshakeUrl();
-    };
-    waBtn.addEventListener("pointerdown", refreshWaHref);
-    waBtn.addEventListener("mouseenter", refreshWaHref);
-    waBtn.addEventListener("focus", refreshWaHref);
-    waBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const url = getWhatsAppHandshakeUrl();
-      waBtn.href = url;
-      window.open(url, "_blank", "noopener,noreferrer");
-      if (typeof playHapticTick === "function") playHapticTick(1400, 0.02, 0.07);
-    });
-  }
 
   /* ===================================================
      Direct 1:1 Gesture Drag-to-Dismiss & Rubber-banding
@@ -1284,13 +1275,6 @@ if (taxPulseBtn) {
 
   // Hook into openConsultationModal to reset to step 1 and sync calculator
   window.resetWizardStep = () => goToStep(1);
-  const originalOpen = window.openConsultationModal;
-  window.openConsultationModal = function(originEl) {
-    if (typeof originalOpen === "function") originalOpen(originEl);
-    if (typeof window.syncWizardWithCalculator === "function") {
-      window.syncWizardWithCalculator();
-    }
-  };
 })();
 
 
@@ -1301,65 +1285,38 @@ if (taxPulseBtn) {
 (function initMobileNav() {
   const hamburgerBtn = document.getElementById("hamburgerBtn");
   const drawer = document.getElementById("mobileNavDrawer");
-  const overlay = document.getElementById("mobileNavOverlay");
-  const mobileCtaBtn = document.getElementById("mobileNavCtaBtn");
-
-  if (!hamburgerBtn || !drawer || !overlay) return;
-
-  let isOpen = false;
-
-  function openDrawer() {
-    isOpen = true;
-    hamburgerBtn.classList.add("open");
-    hamburgerBtn.setAttribute("aria-expanded", "true");
-    overlay.classList.add("visible");
-    requestAnimationFrame(() => {
-      overlay.classList.add("active");
-      drawer.classList.add("open");
-    });
-    document.body.style.overflow = "hidden";
-    if (typeof playHapticTick === "function") playHapticTick(1100, 0.012, 0.04);
-  }
+  if (!hamburgerBtn || !drawer) return;
 
   function closeDrawer() {
-    isOpen = false;
-    hamburgerBtn.classList.remove("open");
+    if (!drawer.open) return;
+    drawer.close();
     hamburgerBtn.setAttribute("aria-expanded", "false");
-    overlay.classList.remove("active");
-    drawer.classList.remove("open");
     document.body.style.overflow = "";
-    setTimeout(() => overlay.classList.remove("visible"), 300);
-    if (typeof playHapticTick === "function") playHapticTick(950, 0.01, 0.03);
   }
 
   hamburgerBtn.addEventListener("click", () => {
-    if (isOpen) closeDrawer(); else openDrawer();
+    drawer.showModal();
+    hamburgerBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    if (typeof playHapticTick === "function") playHapticTick(1100, 0.012, 0.04);
   });
 
-  overlay.addEventListener("click", closeDrawer);
-
-  // Close on any nav link click
-  drawer.querySelectorAll(".mobile-nav-link").forEach(link => {
-    link.addEventListener("click", () => {
-      setTimeout(closeDrawer, 80);
-    });
+  drawer.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeDrawer();
   });
-
-  // CTA button inside drawer opens consultation modal
-  if (mobileCtaBtn) {
-    mobileCtaBtn.addEventListener("click", () => {
+  drawer.addEventListener("click", (event) => {
+    if (event.target.closest(".drawer-close, .mobile-nav-link") ||
+        event.clientX < drawer.getBoundingClientRect().left && event.target === drawer) {
       closeDrawer();
-      setTimeout(() => {
-        if (typeof openConsultationModal === "function") {
-          openConsultationModal(mobileCtaBtn);
-        }
-      }, 320);
-    });
-  }
-
-  // Close on Escape
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isOpen) closeDrawer();
+    }
+  });
+  window.matchMedia("(max-width: 1360px)").addEventListener("change", (event) => {
+    if (!event.matches) closeDrawer();
+  });
+  document.getElementById("mobileNavCtaBtn")?.addEventListener("click", () => {
+    closeDrawer();
+    openConsultationModal(hamburgerBtn);
   });
 
   // Mirror active nav state into drawer links
@@ -1381,3 +1338,11 @@ if (taxPulseBtn) {
     syncActive();
   };
 })();
+
+// Keep quick actions clear of the primary consultation button.
+const quickActions = document.getElementById("floatingQuickActions");
+if (quickActions && start) {
+  new IntersectionObserver(([entry]) => {
+    quickActions.classList.toggle("past-intro", entry.boundingClientRect.bottom <= 0);
+  }).observe(document.getElementById("main"));
+}
